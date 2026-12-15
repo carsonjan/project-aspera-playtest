@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#151d32" />
+    <title>Aspera · The Hollow Sea</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="importmap">
+      { "imports": { "three": "../vendor/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas aria-label="First-person view of the Hollow Sea"></canvas>
+    <main id="menu">
+      <header>
+        <img alt="" src="mark.svg" /> <span>Orbital Survey<br />Division</span>
+      </header>
+      <section>
+        <div class="label" id="chapter"><i></i> Expedition &nbsp;01</div>
+        <h1>ASPERA</h1>
+        <p id="caption">The Hollow Sea</p>
+        <button id="start" disabled>
+          <svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3L21 12L5 21Z" /></svg
+          ><span>Preparing terrain</span>
+        </button>
+        <button id="controls" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24">
+            <rect x="1" y="5" width="22" height="14" rx="2" />
+            <path d="M5 9h1m2 0h1m2 0h1m2 0h1m2 0h1M5 12h1m2 0h1m2 0h1m2 0h1m2 0h1M8 15h8" /></svg
+          >Controls
+        </button>
+      </section>
+      <nav hidden id="actions">
+        <button id="return">Return to trail</button>
+        <button id="restart">New expedition</button>
+      </nav>
+      <footer class="label">
+        <span class="cross"></span> LYSARA &nbsp; / &nbsp; 04&deg; 18&prime; S &nbsp; 119&deg; 52&prime; E
+      </footer>
+      <button id="sound" aria-label="Toggle sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z" />
+          <path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12" />
+          <path class="muted" d="m16 9 6 6m-6 0 6-6" />
+        </svg>
+      </button>
+    </main>
+    <dialog id="help" aria-labelledby="help-title">
+      <div class="label">Survey manual</div>
+      <h2 id="help-title">Field controls</h2>
+      <dl>
+        <dt>W A S D</dt>
+        <dd>Move</dd>
+        <dt>Mouse / arrows</dt>
+        <dd>Look around</dd>
+        <dt>Shift</dt>
+        <dd>Run</dd>
+        <dt>Space</dt>
+        <dd>Jump, hold to sail on rising air</dd>
+        <dt>E</dt>
+        <dd>Interact or cancel listening</dd>
+        <dt>Q</dt>
+        <dd>Hold for bearing, tide and objective</dd>
+        <dt>M</dt>
+        <dd>Toggle sound</dd>
+        <dt>F</dt>
+        <dd>Show frame rate</dd>
+        <dt>Esc / P</dt>
+        <dd>Pause and recovery menu</dd>
+      </dl>
+      <p>
+        Follow the orange survey markers. A cable installed on this browser remains for the next expedition.
+      </p>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <div id="hud" hidden>
+      <div id="dot"></div>
+      <div id="location"><span class="label">Lysara</span><strong></strong></div>
+      <div id="instrument" hidden>
+        <div class="label" id="heading"></div>
+        <div id="target"></div>
+        <div id="reading"></div>
+      </div>
+      <div id="dial" hidden><div id="needle"></div></div>
+      <div id="notice" role="status"></div>
+      <div id="prompt"></div>
+      <div id="hint"></div>
+      <div id="fade"></div>
+    </div>
+    <output id="stats" hidden></output>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

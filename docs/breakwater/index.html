@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aspera · Breakwater</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="breakwater.css" />
+    <script type="importmap">
+      { "imports": { "three": "../vendor/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <canvas id="view" aria-label="Expedition from Lysara to Vesper"></canvas>
+    <main id="menu">
+      <header><img src="mark.svg" alt="" width="41" />ASPERA <i></i> <span>03</span></header>
+      <section>
+        <div class="eyebrow" id="region">Lysara &nbsp; / &nbsp; Crown Port</div>
+        <h1>Breakwater</h1>
+        <p id="mission">
+          Give travellers a home on Vesper. Find shelter from the crosswind, then protect the hot springs for
+          a habitat landing.
+        </p>
+        <fieldset id="load">
+          <legend>Pack one for the crossing</legend>
+          <label
+            ><input type="radio" name="tool" checked id="fins" /><span
+              ><b>Trim vanes</b>Land closer at Split Spur. Brace on foot.</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="tool" id="boots" /><span
+              ><b>Ice cleats</b>Walk into gales. Land farther at South Cove.</span
+            ></label
+          >
+        </fieldset>
+        <div class="buttons">
+          <button id="start" disabled>Preparing departure</button>
+          <button id="controls">Controls</button>
+        </div>
+        <div id="actions" hidden>
+          <button id="restore">Recover</button>
+          <button id="back">Back to ship</button>
+          <button id="restart">Crown Port</button>
+        </div>
+        <button id="forward" hidden>Start at Haven</button>
+      </section>
+      <footer id="slot">Local expedition</footer>
+    </main>
+    <dialog id="help" aria-label="Controls and settings">
+      <div class="eyebrow">Kestrel 07 &nbsp; / &nbsp; Field manual</div>
+      <h2>Controls</h2>
+      <dl>
+        <dt>Mouse / arrows</dt>
+        <dd>Look or steer. Drag if capture fails.</dd>
+        <dt>WASD / Shift</dt>
+        <dd>Walk or thrust / run or boost above 300 m</dd>
+        <dt>E</dt>
+        <dd>Board, step out or interact</dd>
+        <dt>Q / Tab</dt>
+        <dd>Next bearing / plot a landing on the map</dd>
+        <dt>R / C</dt>
+        <dd>Lift off and climb / lower to touch down</dd>
+        <dt>G</dt>
+        <dd>Hold for guided thrust. Add C over your site.</dd>
+        <dt>Space</dt>
+        <dd>Brake in flight / jump and glide on foot</dd>
+        <dt>X / B</dt>
+        <dd>Brace against wind / preview or cancel screen</dd>
+        <dt>Q / E in preview</dt>
+        <dd>Change span / build or reposition</dd>
+        <dt>P or Esc</dt>
+        <dd>Pause, recover or return to your lander</dd>
+        <dt>M / F</dt>
+        <dd>Toggle audio / frame rate</dd>
+      </dl>
+      <label><input type="checkbox" id="toggle" /> Tap Space to toggle gliding</label>
+      <label><input type="checkbox" id="fast" /> Faster running</label>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <div id="hud" hidden>
+      <div id="brief">
+        <div class="eyebrow" id="area"></div>
+        <b id="goal"></b><span id="detail"></span>
+      </div>
+      <div id="right">
+        <div id="gear"></div>
+        <span id="status"></span>
+      </div>
+      <div id="sight"></div>
+      <div id="marker"><i></i><span></span></div>
+      <div id="velocity" hidden></div>
+      <div id="guide" hidden>
+        <div class="eyebrow">Vesper &nbsp; / &nbsp; Eastward wind &nbsp; →</div>
+        <canvas id="map" width="600" height="600"></canvas>
+        <div id="survey" role="status"></div>
+        <div id="legend"></div>
+      </div>
+      <div id="notice" role="status"></div>
+      <div id="instruments"></div>
+      <div id="prompt"></div>
+      <div id="shortcuts">Tab &nbsp; Map<br />P &nbsp; Pause</div>
+      <section id="complete" hidden>
+        <div class="eyebrow">Expedition complete</div>
+        <h2>Haven is open</h2>
+        <p>Your windbreak made this landing possible. You can now start here, above the warm ice.</p>
+        <p id="next">
+          A weather kite is stranded on the north ridge. Its recorder can help forecast the gusts.
+        </p>
+        <div class="eyebrow">Enter &nbsp; / &nbsp; Continue exploring</div>
+      </section>
+    </div>
+    <output id="stats" hidden></output>
+    <script type="module" src="src/play.js"></script>
+  </body>
+</html>
