@@ -187,7 +187,7 @@ export function tick(p, keys, dt, solids, emit) {
   p.sailing = sail && !p.onFoot && (p.vy < 0 || p.lift)
   const running = keys.has('ShiftLeft') || keys.has('ShiftRight')
   const wading = water > p.y + 0.06
-  const speed = p.tuning ? 0 : p.sailing ? 7.4 : (running ? 4.65 : 2.85) * (wading ? 0.7 : 1)
+  const speed = p.tuning ? 0 : p.sailing ? 7.4 : (running ? 6 : 2.85) * (wading ? 0.7 : 1)
   const k = speed / Math.max(1, Math.hypot(f, r))
   const sin = Math.sin(p.yaw),
     cos = Math.cos(p.yaw)
